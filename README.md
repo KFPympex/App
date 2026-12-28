@@ -26,10 +26,22 @@ Una aplicación de React Native para gestionar una lista de videojuegos. Permite
 
 ## ⚙️ Instalación
 
-1. Clona el repositorio usando tu cliente Git o desde la línea de comandos.
-2. Navega al directorio del proyecto.
-3. Instala las dependencias ejecutando `npm install` en tu terminal.
-4. Inicia la aplicación con `npm start` y sigue las instrucciones en la terminal para abrir la aplicación en un simulador o dispositivo.
+La app necesita un servidor con la API de videojuegos (`GET`, `POST`, `PUT` y `DELETE` en `/videogames`), como el del
+repositorio `api_app`. Cada juego tiene `id`, `name`, `description`, `photo` y `video`.
+
+1. Clona el repositorio e instala las dependencias: `npm install`.
+2. Copia `.env.example` como `.env` y escribe en `EXPO_PUBLIC_API_URL` la dirección del servidor.
+3. Inicia la aplicación con `npm start` y ábrela en Expo Go o en un simulador. El celular y la computadora deben estar en
+   la misma red.
+
+## 📂 Estructura
+
+| Archivo | Qué es |
+| -- | -- |
+| `App.js` | Navegación y pantalla principal |
+| `components/GameList.js` | Lista con las acciones editar, eliminar y ver video |
+| `components/GameForm.js` | Formulario para agregar y editar |
+| `components/api.js` | Conexión con el servidor |
 
 ## 🚀 Uso
 

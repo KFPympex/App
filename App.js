@@ -1,4 +1,4 @@
-// src/App.js
+// App.js
 import React, { useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -9,47 +9,40 @@ import GameForm from './components/GameForm';
 // Crea un navegador tipo cajón
 const Drawer = createDrawerNavigator();
 
-const App = () => {
-  // Estado para el juego en edición
-  const [editingGame, setEditingGame] = useState(null); 
-  // Estado para mostrar/ocultar el formulario
-  const [showForm, setShowForm] = useState(false); 
+// Pantalla con la lista de juegos o el formulario.
+// Va fuera de App: si se declara dentro, React la crea de nuevo en cada cambio y se pierde lo escrito.
+const GameListScreen = () => {
+  // Juego en edición; null al agregar uno nuevo
+  const [editingGame, setEditingGame] = useState(null);
+  // Mostrar u ocultar el formulario
+  const [showForm, setShowForm] = useState(false);
 
-  // Maneja la edición de un juego
-  const handleEdit = (game) => {
+  const openForm = (game) => {
     setEditingGame(game);
-    setShowForm(true); // Muestra el formulario de edición
+    setShowForm(true);
   };
 
-  // Guarda los cambios y oculta el formulario
-  const handleSave = () => {
+  const closeForm = () => {
     setEditingGame(null);
     setShowForm(false);
   };
 
-  // Componente de la pantalla de la lista de juegos
-  const GameListScreen = () => (
+  return (
     <View style={styles.container}>
       {showForm ? (
-        <GameForm 
-          gameToEdit={editingGame} 
-          onSave={handleSave} 
-          onCancel={() => setShowForm(false)} 
-        />
+        <GameForm gameToEdit={editingGame} onSave={closeForm} onCancel={closeForm} />
       ) : (
         <>
           <Text style={styles.title}>Lista de Videojuegos</Text>
-          <Button 
-            title="Agregar Nuevo Juego" 
-            onPress={() => setShowForm(true)} 
-            color="#007BFF" 
-          />
-          <GameList onEdit={handleEdit} />
+          <Button title="Agregar Nuevo Juego" onPress={() => openForm(null)} color="#007BFF" />
+          <GameList onEdit={openForm} />
         </>
       )}
     </View>
   );
+};
 
+const App = () => {
   // Configuración de la navegación
   return (
     <NavigationContainer>
